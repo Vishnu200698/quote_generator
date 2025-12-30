@@ -1,0 +1,15 @@
+# Security: NEVER upload environment variables
+.env
+
+# Python clutter
+__pycache__/
+*.pyc
+
+# Virtual Environment (Don't upload the library files)
+env/
+venv/
+.venv/
+
+# IDE settings
+.vscode/
+.idea/

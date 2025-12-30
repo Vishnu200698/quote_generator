@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Inspiration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Dancing+Script:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --text-main: #1f2937;
+            --text-light: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- BACKGROUND ANIMATION --- */
+        .circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        .circles li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+        .circles li:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .circles li:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .circles li:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .circles li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .circles li:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .circles li:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+
+        @keyframes animate {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; border-radius: 0; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .welcome-msg {
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .nav-btn {
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login { background: white; color: var(--primary); }
+        .btn-logout { background: rgba(255, 255, 255, 0.2); color: white; border: 1px solid rgba(255,255,255,0.4); }
+        .btn-login:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .btn-logout:hover { background: rgba(255, 255, 255, 0.3); }
+
+        /* --- MAIN CARD --- */
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            padding: 3.5rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        .category-tag {
+            display: inline-block;
+            background-color: #e0e7ff;
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .quote-content { margin-bottom: 2.5rem; position: relative; }
+
+        /* --- UPDATED FONT SECTION --- */
+        .quote-text {
+            /* Changed to Merriweather for a book-like feel */
+            font-family: 'Merriweather', serif; 
+            
+            /* OPTIONAL: If you want cursive, un-comment the line below: */
+            /* font-family: 'Dancing Script', cursive; */
+
+            font-size: 1.8rem;
+            color: var(--text-main);
+            line-height: 1.6;
+            font-style: italic;
+            position: relative;
+            z-index: 2;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            font-size: 6rem;
+            color: rgba(102, 126, 234, 0.1);
+            font-family: serif;
+            z-index: 1;
+        }
+
+        .author-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1.5rem;
+        }
+
+        .line { height: 1px; width: 30px; background: var(--primary); opacity: 0.5; }
+        .author { color: var(--text-light); font-weight: 600; font-size: 1rem; }
+
+        /* --- BUTTONS & ACTIONS --- */
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 2rem;
+        }
+
+        .btn-main {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            background: #f1f5f9;
+            color: #64748b;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .btn-main:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(118, 75, 162, 0.3); }
+        .btn-icon:hover { background: #e2e8f0; color: var(--primary); transform: translateY(-2px); }
+
+    </style>
+</head>
+<body>
+
+    <ul class="circles">
+        <li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
+    <nav>
+        <a href="/" class="logo"><i class="fas fa-brain"></i> QuoteAI</a>
+        
+        <div class="user-menu">
+            {% if user != "Guest" %}
+                <span class="welcome-msg">Hello, {{ user }}!</span>
+                <a href="/logout" class="nav-btn btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            {% else %}
+                <a href="/login" class="nav-btn btn-login">Login</a>
+                <a href="/signup" style="color: white; text-decoration: none; font-size: 0.9rem; font-weight: 500;">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            
+            {% if quote.category %}
+                <span class="category-tag">{{ quote.category }}</span>
+            {% else %}
+                <span class="category-tag">INSPIRATION</span>
+            {% endif %}
+            
+            <div class="quote-content">
+                <span class="quote-icon">“</span>
+                <p class="quote-text" id="quoteText">
+                    {{ quote.quote }}
+                </p>
+                
+                <div class="author-line">
+                    <span class="line"></span>
+                    <span class="author">{{ quote.author }}</span>
+                    <span class="line"></span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a href="/" class="btn-main">
+                    <i class="fas fa-sync-alt"></i> New Quote
+                </a>
+                
+                <button class="btn-icon" onclick="copyQuote()" title="Copy to Clipboard">
+                    <i class="fas fa-copy"></i>
+                </button>
+                
+                <a href="https://twitter.com/intent/tweet?text={{ quote.quote }} - {{ quote.author }}" target="_blank" class="btn-icon" title="Share on Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyQuote() {
+            const text = document.getElementById('quoteText').innerText;
+            const author = document.querySelector('.author').innerText;
+            navigator.clipboard.writeText(`"${text}" — ${author}`);
+            
+            const btn = document.querySelector('.fa-copy');
+            btn.classList.remove('fa-copy');
+            btn.classList.add('fa-check');
+            setTimeout(() => {
+                btn.classList.remove('fa-check');
+                btn.classList.add('fa-copy');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
